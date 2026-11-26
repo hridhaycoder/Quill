@@ -144,4 +144,7 @@ if __name__ == "__main__":
     transcript = transcribe(to_base64(crop))
     print(f"\n Done in {time.time()-start:.1f}s")
 
+    if os.path.exists('/Users/hridhay/Downloads/hack club/Quill/debug_crop.jpg'):
+        os.remove('/Users/hridhay/Downloads/hack club/Quill/debug_crop.jpg')
+
 
