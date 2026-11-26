@@ -5,14 +5,14 @@ import os
 
 
 
-VISION_MODEL = "qwen3-vl:4b"
+VISION_MODEL = "gemma4:e4b"
 SUMMARY_MODEL = "gemma4:e4b"
 TEXT_MODEL = "gemma4:e4b"
 
 
 
 transcriber = ChatOllama(
-    model="qwen3-vl:4b"
+    model=VISION_MODEL
 )
 
 memory = []
@@ -28,7 +28,6 @@ while cam.isOpened():
     key = cv2.waitKey(1) & 0XFF
 
     if key == ord("s"):
-        print(frame)
         cv2.imwrite("photo.jpg",frame)
     elif key == ord("q"):
         break
@@ -39,18 +38,23 @@ cv2.destroyAllWindows()
 with open("photo.jpg", "rb") as f:
     image_b64 = base64.b64encode(f.read()).decode("utf-8")
 
-response = transcriber.invoke([
+stream = transcriber.stream([
     {
         "role": "user",
         "content": [
-            {"type": "text", "text": "What does the writing say?"},
+            {"type": "text", "text": "Transcribe the handwriting exactly. Mark unreadable parts as [illegible]. Do not fix, add, or explain anything. Output only the text."},
             {"type": "image_url", "image_url": f"data:image/jpeg;base64,{image_b64}"},
         ],
     }
 ])
 
-print(response.content)
+transcript = ""
+for chunk in stream:
+    print(chunk.content, end="", flush=True)
+    transcript += chunk.content
 
-if os.path.exists() : 
-    os.remove("photo.png")
+print()
+
+if os.path.exists("photo.jpg") : 
+    os.remove("photo.jpg")
 
