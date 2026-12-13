@@ -128,7 +128,7 @@ def transcribe(image_b64):
     print()
     return transcript
 
-if __name__ == "__main__":
+def main():
     frame = catpure_frame()
     if frame is None:
         raise SystemExit("No photo taken")
@@ -146,5 +146,7 @@ if __name__ == "__main__":
 
     if os.path.exists('/Users/hridhay/Downloads/hack club/Quill/debug_crop.jpg'):
         os.remove('/Users/hridhay/Downloads/hack club/Quill/debug_crop.jpg')
+
+    return transcript
 
 
