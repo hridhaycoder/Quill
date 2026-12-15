@@ -56,11 +56,3 @@ def question(question, choices, answer):
     app.answer = answer
     result = app.run()
     print(result)
-
-if __name__ == "__main__":
-    question("What's the definition of greed",
-             ["to be happy",
-              "to take money because you want it",
-              "to be jealous", 
-              "to be nice"],
-             "b")
