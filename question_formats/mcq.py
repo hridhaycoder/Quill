@@ -49,7 +49,7 @@ class ButtonsApp(App):
         else:
             self.exit("You got it wrong.")
 
-def question(question, choices, answer):
+def question(question: str, choices: str, answer: str):
     app = ButtonsApp()
     app.question = question
     app.choices = choices
