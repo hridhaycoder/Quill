@@ -3,7 +3,7 @@ from textual.containers import Horizontal, Vertical
 from textual.widgets import Button, Label, Input
 
 
-class App(App):
+class TrueFalseApp(App):
 
     CSS = """
     Screen {
@@ -53,6 +53,8 @@ class App(App):
                 explanation = Input(placeholder="Explain your answer")
                 self.query_one(Vertical).mount(explanation)
                 explanation.focus()
+            else:
+                self.exit("You got it correct")
                 
         else:
             self.exit("You got it wrong")
@@ -62,11 +64,11 @@ class App(App):
 
 
 def question(question, answer):
-    app = App()
+    app = TrueFalseApp()
     app.question = question
     app.answer = answer
     result = app.run()
     print(result)
 
 if __name__ == "__main__":
-    question("Is the sky blue?","false")
+    question("Is the sky blue","false")
